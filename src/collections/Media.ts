@@ -4,13 +4,19 @@ export const Media: CollectionConfig = {
   slug: 'media',
   access: {
     read: () => true,
+    create: ({ req }) => !!req.user,
+    update: ({ req }) => !!req.user,
+    delete: ({ req }) => req.user?.role === 'admin',
+  },
+  upload: {
+    mimeTypes: ['image/*'],
   },
   fields: [
     {
       name: 'alt',
       type: 'text',
-      required: true,
+      required: false,
+      defaultValue: 'Imagen sin descripción',
     },
   ],
-  upload: true,
 }
